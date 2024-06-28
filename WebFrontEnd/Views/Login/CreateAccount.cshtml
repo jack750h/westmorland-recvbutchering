@@ -1,0 +1,78 @@
+﻿@model Model.Login
+
+@{
+    ViewBag.Title = "Create Account";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ManageAccounts", null, new { @class = "btn btn-outline-danger", @style = "display:block;" })
+        <br />
+        <h2>Create Account</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Username, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control border-dark" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control border-dark" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control border-dark" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.EmailAddress, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.EmailAddress, new { htmlAttributes = new { @class = "form-control border-dark", @type = "email" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control border-dark", @type = "password" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ConfirmPassword, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.ConfirmPassword, new { htmlAttributes = new { @class = "form-control border-dark", @type = "password" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.AccessID, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("AccessID", new SelectList(ViewBag.AccessLevels, "AccessID", "AccessName"), new { @class = "form-control border-dark" })
+                    </div>
+                </div>
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col">
+                        <input type="submit" value="Create" class="btn btn-outline-success" style="display:block; width:100%;" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

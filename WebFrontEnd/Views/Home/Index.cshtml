@@ -1,0 +1,110 @@
+﻿@model Model.ScannedBarcode
+@{
+    ViewBag.Title = "Home";
+}
+
+<div class="card border-dark">
+    <div class="card-body text-center">
+
+        <h2>Scan Barcode </h2>
+        <br />
+
+        @using (Html.BeginForm("Index","Home", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            @*@Html.HiddenFor(model => model.Barcode)*@
+            <div class="form-group">
+
+                <div class="col">
+                    @* @Html.EditorFor(model => model.Barcode, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
+                    @Html.EditorFor(model => model.Barcode, new { htmlAttributes = new { @class = "form-control border-dark text-center", @id = "barcodeInput", @autofocus = "autofocus" } })
+
+
+                </div>
+            </div>
+            <br />
+            if (ViewBag.Msg == null)
+            {
+                <div class="form-group">
+                    <div class="col-md-offset-2 col">
+                        <input type="submit" value="Submit" class="btn btn-success" />
+                    </div>
+                </div>
+            }
+            <br />
+            <div class="text-danger">
+                <h1>@ViewBag.Msg</h1>
+            </div>
+
+            <div class="text-success">
+                <h1>@ViewBag.MsgSuccess</h1>
+            </div>
+            <br />
+            <div class="text-success">
+                <h1>@Html.Label("previousLot", ViewBag.CurrentLot as string, new { @class = "control-label" })</h1>
+            </div>
+            <br />
+            if (ViewBag.MsgStatus == 1)
+            {
+                <div class="form-group">
+                    <div class="col">
+                        @Html.ActionLink("Assign anyway", "AssignPreviousLot", "Home", new { returnLot = ViewBag.PreviousLot, returnSerial = ViewBag.CurrentSerial }, new { @class = "btn btn-success mb-3", @style = "display:block;" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <h2>Or enter a new lot number: </h2>
+                    <div class="col">
+                        @Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col">
+                        <input type="submit" value="Submit" class="btn btn-success" />
+                    </div>
+                </div>
+            }
+            if (ViewBag.MsgStatus == 2)
+            {
+                <div class="form-group">
+                    <div class="col">
+                        @Html.ActionLink("Assign ", "AssignPreviousLot", "Home", new { returnLot = ViewBag.PreviousLot, returnSerial = ViewBag.CurrentSerial }, new { @class = "btn btn-success mb-3", @style = "display:block;" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <h2>Or enter a new lot number: </h2>
+                    <div class="col">
+                        @Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col">
+                        <input type="submit" value="Submit" class="btn btn-success" />
+                    </div>
+                </div>
+            }
+            if (ViewBag.MsgStatus == 3)
+            {
+                <div class="form-group">
+                    <h2>Enter a lot number: </h2>
+                    <div class="col">
+                        @Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col">
+                        <input type="submit" value="Submit" class="btn btn-success" />
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+<script>
+    document.getElementById('barcodeInput').addEventListener('focus', function () {
+        this.value = '';
+    });
+</script>

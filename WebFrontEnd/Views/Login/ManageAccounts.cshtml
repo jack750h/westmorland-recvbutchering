@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Model.Login>
+
+@{
+    ViewBag.Title = "Manage Accounts";
+}
+<div class="card border-dark">
+    <div class="card-body text-center">
+        <h2>Manage Accounts</h2>
+        <br />
+        <p>
+            <a href="@Url.Action("CreateAccount", "Login")" class="btn btn-outline-dark border-dark">
+                <i class="fa-solid fa-plus"></i>
+                <span>
+                    Create New Account
+                </span>
+            </a>
+        </p>
+        <div class="card border-dark">
+            <div class="card-body text-center">
+                <table class="table table-striped">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.UserID)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Username)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FullName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.AccessName)
+                        </th>
+                        <th></th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.UserID)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Username)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FullName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.AccessName)
+                            </td>
+                            <td>
+                                @Html.ActionLink("Edit", "EditAccount", new { userId = item.UserID }, new { @class = "btn btn-outline-warning" })
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

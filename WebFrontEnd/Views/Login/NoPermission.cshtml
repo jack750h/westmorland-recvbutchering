@@ -1,0 +1,12 @@
+﻿
+@{
+    ViewBag.Title = "No Permission";
+}
+<div class="card border-dark">
+    <div class="card-body text-center">
+        <h1 class="display-1">You do not have permission.</h1>
+        @Html.ActionLink("Return Home", "Index", "Home", null, new { @class = "btn btn-outline-dark" })
+        <br /><br />
+        @Html.ActionLink("Logout", "Index", "Login", null, new { @class = "btn btn-outline-danger" })
+    </div>
+</div>

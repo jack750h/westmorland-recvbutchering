@@ -1,0 +1,87 @@
+﻿using DAL;
+using Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Types;
+
+namespace Repository
+{
+    public class HomeRepo
+    {
+        private readonly DataAccess db;
+
+        public HomeRepo()
+        {
+            db = new DataAccess();
+        }
+
+        public List<SerialInfo2> GetNewSerialInfo(string barcode)
+        {
+            List<SerialInfo2> info = new List<SerialInfo2>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@Barcode", SqlDbType.VarChar, 20, barcode, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetNewSerialInfo", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateSerial2Obj(row));
+            }
+
+            return info;
+
+        }
+
+        private static SerialInfo2 PopulateSerial2Obj(DataRow row)
+        {
+            return new SerialInfo2
+            {
+                SuplierID = Convert.ToInt32(row["SupplierID"]),
+                SerialNo = row["SerialNo"].ToString()
+            };
+        }
+
+        public List<SerialInfo> GetCurrentSerialInfo()
+        {
+            List<SerialInfo> info = new List<SerialInfo>();
+
+            DataTable dt = db.GetData("spGetCurrentSerialInfo");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateSerialObj(row));
+            }
+
+            return info;
+
+        }
+
+        private static SerialInfo PopulateSerialObj(DataRow row)
+        {
+            return new SerialInfo
+            {
+                SuplierID = Convert.ToInt32(row["SupplierID"]),
+                SerialNo = row["SerialNo"].ToString(),
+                LotNo = row["LotNo"].ToString()
+            };
+        }
+
+        public bool AssignLotToPallet(string serialNo, string lotNo)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SerialNo", SqlDbType.VarChar, 20, serialNo, ParameterDirection.Input),
+                new ParmStruct("@LotNo", SqlDbType.VarChar, 20, lotNo, ParameterDirection.Input)
+            };
+
+            return db.SendData("spAssignLotToPallet", parms) > 0;
+        }
+    }
+}
