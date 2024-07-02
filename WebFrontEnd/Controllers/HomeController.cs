@@ -42,6 +42,7 @@ namespace WebFrontEnd.Controllers
                         ViewBag.CurrentLot = "Current lot: " + info.LotNumber;
                         info = new ScannedBarcode();
 
+                        ModelState.Clear();
                         return View(info);
                     }
                 }
@@ -71,9 +72,11 @@ namespace WebFrontEnd.Controllers
                 }
                 else
                 {
-                    //ViewBag.Msg = "Enter a Lot Number for this Pallet.";
-                    ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
-                    ViewBag.PreviousLot = Currentinfo[0].LotNo;
+
+                    //ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
+                    //ViewBag.PreviousLot = Currentinfo[0].LotNo;
+                    ViewBag.CurrentLot = "Current lot: " ;
+                    ViewBag.PreviousLot = "";
                     ViewBag.CurrentSerial = info.Barcode;
                     ViewBag.MsgStatus = 3;
                 }
