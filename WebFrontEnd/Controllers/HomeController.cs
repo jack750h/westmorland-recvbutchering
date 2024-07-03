@@ -43,6 +43,7 @@ namespace WebFrontEnd.Controllers
                         info = new ScannedBarcode();
 
                         ModelState.Clear();
+                        
                         return View(info);
                     }
                 }
@@ -79,11 +80,13 @@ namespace WebFrontEnd.Controllers
                     ViewBag.PreviousLot = "";
                     ViewBag.CurrentSerial = info.Barcode;
                     ViewBag.MsgStatus = 3;
+                    
                 }
             }
 
             return View(info);
         }
+
 
         public ActionResult AssignPreviousLot(string returnSerial, string returnLot)
         {
