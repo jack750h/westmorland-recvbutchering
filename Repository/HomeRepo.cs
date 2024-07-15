@@ -73,12 +73,52 @@ namespace Repository
             };
         }
 
-        public bool AssignLotToPallet(string serialNo, string lotNo)
+        public List<Lot> GetLotList()
+        {
+            List<Lot> info = new List<Lot>();
+
+            for (int i = 0; i < 11; i++)
+            {
+                if (i == 0)
+                {
+                    info.Add(PopulateFirstObj());
+                }
+                else
+                {
+                    info.Add(PopulateLotListObj(i));
+                }
+                
+            }
+
+            return info;
+
+        }
+
+        private static Lot PopulateLotListObj(int i)
+        {
+            return new Lot
+            {
+                LotID = i,
+                LotName = "LOT " + Convert.ToString((i)),
+            };
+        }
+
+        private static Lot PopulateFirstObj()
+        {
+            return new Lot
+            {
+                LotID = 0 ,
+                LotName = "Select a Lot #",
+            };
+        }
+
+        public bool AssignLotToPallet(string serialNo, string lotNo, DateTime? productionDate)
         {
             List<ParmStruct> parms = new List<ParmStruct>
             {
                 new ParmStruct("@SerialNo", SqlDbType.VarChar, 20, serialNo, ParameterDirection.Input),
-                new ParmStruct("@LotNo", SqlDbType.VarChar, 20, lotNo, ParameterDirection.Input)
+                new ParmStruct("@LotNo", SqlDbType.VarChar, 20, lotNo, ParameterDirection.Input),
+                new ParmStruct("@ProductionDate", SqlDbType.DateTime, 0, productionDate, ParameterDirection.Input)
             };
 
             return db.SendData("spAssignLotToPallet", parms) > 0;

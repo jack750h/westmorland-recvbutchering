@@ -42,6 +42,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Entities\Lot.cs" />
     <Compile Include="Entities\AccessLevel.cs" />
     <Compile Include="Entities\Login.cs" />
     <Compile Include="Entities\ScannedBarcode.cs" />

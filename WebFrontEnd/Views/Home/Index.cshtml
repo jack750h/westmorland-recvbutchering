@@ -6,16 +6,49 @@
 <div class="card border-dark">
     <div class="card-body text-center">
 
-        <h1>Scan Barcode </h1>
-        <br />
+
 
         @using (Html.BeginForm("Index", "Home", FormMethod.Post))
         {
             @Html.AntiForgeryToken()
 
             @*@Html.HiddenFor(model => model.Barcode)*@
-            <div class="form-group">
+            @Html.Hidden("vBagReset", (string)ViewBag.Reset)
+            @Html.Hidden("vBagCurrentLot", (string)ViewBag.CurrentLotName)
+            if (ViewBag.Reset == "1")
+            {
+                <div class="form-group">
+                    <h3>Production Date:</h3>
+                    <div class="col">
+                        @Html.TextBox("productionDate", (string)ViewBag.ProductionDate.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control border-dark", @style = " font-size: 60px;" })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <h3>Select a Lot #:</h3>
+                    <div class="col">
+                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                    </div>
+                </div>
+                <br />
+            }
+            else
+            {
 
+                @Html.TextBox("productionDate", (string)ViewBag.ProductionDate.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control border-dark", @style = " font-size: 60px; display: none;" })
+
+                @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px; display: none;" })
+
+            }
+
+            <h1>Scanned Barcode : @ViewBag.CurrentBarcode</h1>
+            if (ViewBag.Reset == "0")
+            {
+                <h1>Production Date:  @ViewBag.ProductionDate.ToString("yyyy-MM-dd")</h1>
+            }
+
+            <br />
+            <div class="form-group">
                 <div class="col">
                     @* @Html.EditorFor(model => model.Barcode, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
                     @Html.EditorFor(model => model.Barcode, new { htmlAttributes = new { @class = "form-control border-dark text-center", @id = "barcodeInput", @autofocus = "autofocus", @style = " font-size: 60px;" } })
@@ -28,7 +61,7 @@
             {
                 <div class="form-group">
                     <div class="col-md-offset-2 col">
-                        <input type="submit" value="Submit" class="btn btn-success" style = " font-size: 60px;"/>
+                        <input type="submit" value="Submit" class="btn btn-success" style=" font-size: 60px;" />
                     </div>
                 </div>
             }
@@ -41,68 +74,80 @@
                 <h1>@ViewBag.MsgSuccess</h1>
             </div>
             <br />
-            <div class="text-success">
-                <h1>@Html.Label("previousLot", ViewBag.CurrentLot as string, new { @class = "control-label" })</h1>
-            </div>
-            <br />
+            @*if (ViewBag.Reset == "0")
+            {
+                <div class="text-success">
+                    <h1>@Html.Label("Previous Lot", ViewBag.CurrentLot as string, new { @class = "control-label" })</h1>
+                </div>
+                <br />
+            }*@
             if (ViewBag.MsgStatus == 1)
             {
                 <div class="form-group">
                     <div class="col">
-                        @Html.ActionLink("Assign anyway", "AssignPreviousLot", "Home", new { returnLot = ViewBag.PreviousLot, returnSerial = ViewBag.CurrentSerial }, new { @class = "btn btn-success mb-3", @style = "display:block;" })
+                        @Html.ActionLink("Assign anyway", "AssignPreviousLot", "Home", new { returnLot = ViewBag.PreviousLot, returnSerial = ViewBag.CurrentSerial, productionDate = ViewBag.ProductionDate }, new { @class = "btn btn-success mb-3", @style = "display:block; font-size: 60px;" })
                     </div>
                 </div>
                 <div class="form-group">
-                    <h2>Or enter a new lot number: </h2>
+                    <h2>Or Select a new lot number: </h2>
                     <div class="col">
-                        @Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })
+                        @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
+                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotID", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
                     </div>
                 </div>
                 <br />
                 <div class="form-group">
                     <div class="col-md-offset-2 col">
-                        <input type="submit" value="Submit" class="btn btn-success" style = " font-size: 60px;" />
+                        <input type="submit" value="Submit" class="btn btn-success" style=" font-size: 60px;" />
                     </div>
                 </div>
+                <br />
             }
             if (ViewBag.MsgStatus == 2)
             {
                 <div class="form-group">
                     <div class="col">
-                        @Html.ActionLink("Assign ", "AssignPreviousLot", "Home", new { returnLot = ViewBag.PreviousLot, returnSerial = ViewBag.CurrentSerial }, new { @class = "btn btn-success mb-3", @style = "display:block;" })
+                        @Html.ActionLink("Assign ", "AssignPreviousLot", "Home", new { returnLot = ViewBag.PreviousLot, returnSerial = ViewBag.CurrentSerial }, new { @class = "btn btn-success mb-3", @style = "display:block; font-size: 60px;" })
                     </div>
                 </div>
                 <div class="form-group">
-                    <h2>Or enter a new lot number: </h2>
+                    <h2>Or select a new lot number: </h2>
                     <div class="col">
-                        @Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })
+                        @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
+                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotID", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
                     </div>
                 </div>
                 <br />
                 <div class="form-group">
                     <div class="col-md-offset-2 col">
-                        <input type="submit" value="Submit" class="btn btn-success" style = " font-size: 60px;"/>
+                        <input type="submit" value="Submit" class="btn btn-success" style=" font-size: 60px;" />
                     </div>
                 </div>
+                <br />
             }
             if (ViewBag.MsgStatus == 3)
             {
                 <div class="form-group">
-                    <h2>Enter a lot number: </h2>
+                    <h2>Select a lot number: </h2>
                     <div class="col">
-                        @Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })
+                        @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
+                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotID", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
                     </div>
                 </div>
                 <br />
                 <div class="form-group">
                     <div class="col-md-offset-2 col">
-                        <input type="submit" value="Submit" class="btn btn-success" style = " font-size: 60px;" />
+                        <input type="submit" value="Submit" class="btn btn-success" style=" font-size: 60px;" />
                     </div>
                 </div>
+                <br />
             }
             <div class="form-group">
                 <div class="col">
-                    @Html.ActionLink("Reset", "ResetLot", "Home", null, new { @class = "btn btn-warning mb-3", @style = "display:block; font-size: 60px;" })
+                    @if (ViewBag.Reset == "0")
+                    {
+                        @Html.ActionLink("Reset / Change lot info", "ResetLot", "Home", null, new { @class = "btn btn-warning mb-3", @style = "display:block; font-size: 60px;" })
+                    }
                 </div>
             </div>
         }
