@@ -44,7 +44,8 @@ namespace Repository
             return new SerialInfo2
             {
                 SuplierID = Convert.ToInt32(row["SupplierID"]),
-                SerialNo = row["SerialNo"].ToString()
+                SerialNo = row["SerialNo"].ToString(),
+                ReceivingID = Convert.ToInt32(row["RecvID"])
             };
         }
 
@@ -69,7 +70,8 @@ namespace Repository
             {
                 SuplierID = Convert.ToInt32(row["SupplierID"]),
                 SerialNo = row["SerialNo"].ToString(),
-                LotNo = row["LotNo"].ToString()
+                LotNo = row["LotNo"].ToString(),
+                ReceivingID = Convert.ToInt32(row["RecvID"])
             };
         }
 

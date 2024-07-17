@@ -16,5 +16,7 @@ namespace Model
 
         public String LotNo { get; set; }
 
+        public int ReceivingID { get; set; }
+
     }
 }

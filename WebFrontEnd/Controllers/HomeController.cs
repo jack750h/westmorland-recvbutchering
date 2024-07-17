@@ -115,11 +115,22 @@ namespace WebFrontEnd.Controllers
                     }
                     else
                     {
-                        ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
-                        ViewBag.PreviousLot = Currentinfo[0].LotNo;
-                        ViewBag.CurrentSerial = info.Barcode;
-                        ViewBag.Msg = "Assign to " + Currentinfo[0].LotNo + " or assign a new lot# ?";
-                        ViewBag.MsgStatus = 2;
+                        if (Currentinfo[0].ReceivingID != Newinfo[0].ReceivingID)
+                        {
+                            ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
+                            ViewBag.PreviousLot = Currentinfo[0].LotNo;
+                            ViewBag.CurrentSerial = info.Barcode;
+                            ViewBag.Msg = "This Pallet does not belong to the Receiving ID from the previous Pallet";
+                            ViewBag.MsgStatus = 1;
+                        }
+                        else
+                        {
+                            ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
+                            ViewBag.PreviousLot = Currentinfo[0].LotNo;
+                            ViewBag.CurrentSerial = info.Barcode;
+                            ViewBag.Msg = "Assign to " + Currentinfo[0].LotNo + " or assign a new lot# ?";
+                            ViewBag.MsgStatus = 2;
+                        }
                     }
                 }
                 else
