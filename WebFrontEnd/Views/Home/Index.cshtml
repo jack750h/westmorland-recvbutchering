@@ -12,9 +12,10 @@
         {
             @Html.AntiForgeryToken()
 
-            @*@Html.HiddenFor(model => model.Barcode)*@
+            @Html.HiddenFor(model => model.ProductionDate)
             @Html.Hidden("vBagReset", (string)ViewBag.Reset)
             @Html.Hidden("vBagCurrentLot", (string)ViewBag.CurrentLotName)
+            
             if (ViewBag.Reset == "1")
             {
                 <div class="form-group">
@@ -107,7 +108,7 @@
             {
                 <div class="form-group">
                     <div class="col">
-                        @Html.ActionLink("Assign ", "AssignPreviousLot", "Home", new { returnLot = ViewBag.PreviousLot, returnSerial = ViewBag.CurrentSerial }, new { @class = "btn btn-success mb-3", @style = "display:block; font-size: 60px;" })
+                        @Html.ActionLink("Assign ", "AssignPreviousLot", "Home", new { returnLot = ViewBag.PreviousLot, returnSerial = ViewBag.CurrentSerial, productionDate = ViewBag.ProductionDate }, new { @class = "btn btn-success mb-3", @style = "display:block; font-size: 60px;" })
                     </div>
                 </div>
                 <div class="form-group">
@@ -153,8 +154,3 @@
         }
     </div>
 </div>
-<script>
-    document.getElementById('barcodeInput').addEventListener('focus', function () {
-       // this.value = '';
-    });
-</script>

@@ -31,7 +31,12 @@ namespace WebFrontEnd.Controllers
             ViewBag.ProductionDate = productionDate;
             ViewBag.Lot = service.GetLotList();
             ViewBag.CurrentBarcode = info.Barcode;
-
+            ViewBag.Msg = "";
+            if (productionDate != null)
+            {
+                info.ProductionDate = productionDate;
+            }
+            
             if (info.Barcode == null)
             {
                 info = new ScannedBarcode();
@@ -81,15 +86,66 @@ namespace WebFrontEnd.Controllers
                 {
                     if (info.LotNumber.Length > 0)
                     {
-                        if (!service.AssignLotToPallet(info.Barcode, info.LotNumber, productionDate))
+                        if (vBagReset == "0")
                         {
-                            ViewBag.Msg = "Something Went Wrong, Contact Advatek System!";
-                        }
-                        else
-                        {
-                            ViewBag.MsgSuccess = info.LotNumber + " assigned successfully!";
-                        }
+                            List<SerialInfo> Currentinfo = service.GetCurrentSerialInfo();
 
+                            List<SerialInfo2> Newinfo = service.GetNewSerialInfo(info.Barcode);
+
+                            if (Currentinfo != null && Newinfo != null && Currentinfo.Count > 0 && Newinfo.Count > 0)
+                            {
+                                if (Currentinfo[0].SuplierID != Newinfo[0].SuplierID)
+                                {
+                                    ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
+                                    ViewBag.PreviousLot = Currentinfo[0].LotNo;
+                                    ViewBag.CurrentSerial = info.Barcode;
+                                    ViewBag.Msg = "This Pallet does not belong to the Suplier from the previous Pallet";
+                                    ViewBag.MsgStatus = 1;
+                                }
+                                else
+                                {
+                                    if (Currentinfo[0].ReceivingID != Newinfo[0].ReceivingID)
+                                    {
+                                        ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
+                                        ViewBag.PreviousLot = Currentinfo[0].LotNo;
+                                        ViewBag.CurrentSerial = info.Barcode;
+                                        ViewBag.Msg = "This Pallet does not belong to the Receiving ID from the previous Pallet";
+                                        ViewBag.MsgStatus = 1;
+                                    }
+                                    else
+                                    {
+                                        if (vBagReset == "0")
+                                        {
+                                            ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
+                                            ViewBag.PreviousLot = Currentinfo[0].LotNo;
+                                            ViewBag.CurrentSerial = info.Barcode;
+                                            ViewBag.Msg = "Assign to " + Currentinfo[0].LotNo + " or assign a new lot# ?";
+                                            ViewBag.MsgStatus = 2;
+                                        }
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                //ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
+                                //ViewBag.PreviousLot = Currentinfo[0].LotNo;
+                                ViewBag.CurrentLot = "Current lot: ";
+                                ViewBag.PreviousLot = "";
+                                ViewBag.CurrentSerial = info.Barcode;
+                                ViewBag.MsgStatus = 3;
+                            }
+                        }
+                        if (ViewBag.Msg == "")
+                        {
+                            if (!service.AssignLotToPallet(info.Barcode, info.LotNumber, productionDate))
+                            {
+                                ViewBag.Msg = "Something Went Wrong, Contact Advatek System!";
+                            }
+                            else
+                            {
+                                ViewBag.MsgSuccess = info.LotNumber + " assigned successfully!";
+                            }
+                        }
                         ViewBag.CurrentLot = "Current lot: " + info.LotNumber;
                         info = new ScannedBarcode();
 
@@ -99,51 +155,7 @@ namespace WebFrontEnd.Controllers
                     }
                 }
 
-                List<SerialInfo> Currentinfo = service.GetCurrentSerialInfo();
 
-                List<SerialInfo2> Newinfo = service.GetNewSerialInfo(info.Barcode);
-
-                if (Currentinfo != null && Newinfo != null && Currentinfo.Count > 0 && Newinfo.Count > 0)
-                {
-                    if (Currentinfo[0].SuplierID != Newinfo[0].SuplierID)
-                    {
-                        ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
-                        ViewBag.PreviousLot = Currentinfo[0].LotNo;
-                        ViewBag.CurrentSerial = info.Barcode;
-                        ViewBag.Msg = "This Pallet does not belong to the Suplier from the previous Pallet";
-                        ViewBag.MsgStatus = 1;
-                    }
-                    else
-                    {
-                        if (Currentinfo[0].ReceivingID != Newinfo[0].ReceivingID)
-                        {
-                            ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
-                            ViewBag.PreviousLot = Currentinfo[0].LotNo;
-                            ViewBag.CurrentSerial = info.Barcode;
-                            ViewBag.Msg = "This Pallet does not belong to the Receiving ID from the previous Pallet";
-                            ViewBag.MsgStatus = 1;
-                        }
-                        else
-                        {
-                            ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
-                            ViewBag.PreviousLot = Currentinfo[0].LotNo;
-                            ViewBag.CurrentSerial = info.Barcode;
-                            ViewBag.Msg = "Assign to " + Currentinfo[0].LotNo + " or assign a new lot# ?";
-                            ViewBag.MsgStatus = 2;
-                        }
-                    }
-                }
-                else
-                {
-
-                    //ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
-                    //ViewBag.PreviousLot = Currentinfo[0].LotNo;
-                    ViewBag.CurrentLot = "Current lot: ";
-                    ViewBag.PreviousLot = "";
-                    ViewBag.CurrentSerial = info.Barcode;
-                    ViewBag.MsgStatus = 3;
-
-                }
             }
             else 
             {
@@ -157,7 +169,7 @@ namespace WebFrontEnd.Controllers
         public ActionResult AssignPreviousLot(string returnSerial, string returnLot, DateTime? productionDate)
         {
             ViewBag.Reset = "0";
-            ViewBag.ProductionDate = DateTime.Now;
+            ViewBag.ProductionDate = productionDate;
             ViewBag.Lot = service.GetLotList();
 
             if (returnSerial.Length > 0)
@@ -182,7 +194,8 @@ namespace WebFrontEnd.Controllers
             ViewBag.Reset = "1";
             ViewBag.ProductionDate = DateTime.Now;
             ViewBag.Lot = service.GetLotList();
-            return View("index", new ScannedBarcode());
+            ModelState.Clear();
+            return View("Index", new ScannedBarcode());
         }
 
     }

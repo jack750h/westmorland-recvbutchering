@@ -10,5 +10,6 @@ namespace Model
     {
         public string Barcode { get; set; }
         public string LotNumber { get; set; }
+        public DateTime? ProductionDate { get; set; }
     }
 }
