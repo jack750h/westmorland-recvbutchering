@@ -31,7 +31,7 @@
                 <div class="form-group">
                     <h3>Select a Lot #:</h3>
                     <div class="col">
-                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;", @id = "myDropdown" })
                     </div>
                 </div>
                 <br />
@@ -41,7 +41,7 @@
 
                 @Html.TextBox("productionDate", (string)ViewBag.ProductionDate.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control border-dark", @style = " font-size: 60px; display: none;" })
 
-                @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px; display: none;" })
+                @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px; display: none;", @id = "myDropdown" })
 
             }
 
@@ -96,7 +96,7 @@
                     <h2>Or Select a new lot number: </h2>
                     <div class="col">
                         @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
-                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;", @id = "myDropdown" })
                     </div>
                 </div>
                 <br />
@@ -119,7 +119,7 @@
                     <h2>Or select a new lot number: </h2>
                     <div class="col">
                         @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
-                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;", @id = "myDropdown" })
                     </div>
                 </div>
                 <br />
@@ -136,7 +136,7 @@
                     <h2>Select a lot number: </h2>
                     <div class="col">
                         @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
-                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                        @Html.DropDownList("LotName", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;", @id = "myDropdown" })
                     </div>
                 </div>
                 <br />
@@ -181,7 +181,7 @@
                 <div class="form-group">
                     <h3>Select a Lot #:</h3>
                     <div class="col">
-                        @Html.DropDownList("LotName2", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                        @Html.DropDownList("LotName2", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;", @id = "myDropdown" })
                     </div>
                 </div>
                 <br />
@@ -246,7 +246,7 @@
                     <h2>Or Select a new lot number: </h2>
                     <div class="col">
                         @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
-                        @Html.DropDownList("LotName2", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                        @Html.DropDownList("LotName2", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;", @id = "myDropdown" })
                     </div>
                 </div>
                 <br />
@@ -269,7 +269,7 @@
                     <h2>Or select a new lot number: </h2>
                     <div class="col">
                         @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
-                        @Html.DropDownList("LotName2", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                        @Html.DropDownList("LotName2", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;", @id = "myDropdown" })
                     </div>
                 </div>
                 <br />
@@ -286,7 +286,7 @@
                     <h2>Select a lot number: </h2>
                     <div class="col">
                         @*@Html.EditorFor(model => model.LotNumber, new { htmlAttributes = new { @class = "form-control border-dark text-center" } })*@
-                        @Html.DropDownList("LotName2", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;" })
+                        @Html.DropDownList("LotName2", new SelectList(ViewBag.Lot, "LotName", "LotName"), new { @class = "form-control mt-3 border-dark", @style = " font-size: 60px;", @id = "myDropdown" })
                     </div>
                 </div>
                 <br />
@@ -309,3 +309,14 @@
         }
     </div>
 </div>
+<script>
+    // Get references to the dropdown and textbox
+    const dropdown = document.getElementById('myDropdown');
+    const textbox = document.getElementById('barcodeInput');
+
+    // Add an event listener for the 'change' event on the dropdown
+    dropdown.addEventListener('change', function () {
+        // Set focus to the textbox
+        textbox.focus();
+    });
+</script>
