@@ -23,7 +23,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult Index(ScannedBarcode info, string LotName, DateTime? productionDate, string vBagReset, string vBagCurrentLot)
+        public ActionResult Index(ScannedBarcode info, string LotName, DateTime? productionDate, string vBagReset, string vBagCurrentLot, DateTime? vBagProductionDate, string vBagBarcode)
            //public ActionResult Index1(ScannedBarcode info)
         {
             ViewBag.CurrentLotName = vBagCurrentLot;
@@ -32,18 +32,34 @@ namespace WebFrontEnd.Controllers
             ViewBag.Lot = service.GetLotList();
             ViewBag.CurrentBarcode = info.Barcode;
             ViewBag.Msg = "";
-            if (productionDate != null)
+
+            if (productionDate == null)
             {
-                info.ProductionDate = productionDate;
+                ViewBag.ProductionDate = vBagProductionDate.Value;
+                productionDate = ViewBag.ProductionDate;
             }
-            
+
             if (info.Barcode == null)
             {
-                info = new ScannedBarcode();
+                if (vBagBarcode == null)
+                {
+                    info = new ScannedBarcode();
 
-                ModelState.Clear();
-                ViewBag.Msg = "Scan a valid Barcode";
-                return View(info);
+                    ModelState.Clear();
+                    ViewBag.Msg = "Scan a valid Barcode";
+                    return View(info);
+                }
+                else
+                {
+                    info.Barcode = vBagBarcode;
+                    ViewBag.Barcode = vBagBarcode;
+                }
+
+
+            }
+            else
+            {
+                ViewBag.Barcode = info.Barcode;
             }
 
             if (ViewBag.Reset == "1")
@@ -137,6 +153,10 @@ namespace WebFrontEnd.Controllers
                         }
                         if (ViewBag.Msg == "")
                         {
+                            if (vBagReset == "1")
+                            {
+                                List<SerialInfo2> Newinfo = service.GetNewSerialInfo(info.Barcode);
+                            }
                             if (!service.AssignLotToPallet(info.Barcode, info.LotNumber, productionDate))
                             {
                                 ViewBag.Msg = "Something Went Wrong, Contact Advatek System!";
@@ -165,12 +185,132 @@ namespace WebFrontEnd.Controllers
             return View(info);
         }
 
+        [HttpPost]
+        public ActionResult AssignNewLot(ScannedBarcode info, string LotName2, DateTime? productionDate, string vBagReset, string vBagCurrentLot, DateTime? vBagProductionDate, string vBagBarcode)
+        //public ActionResult Index1(ScannedBarcode info)
+        {
+            ViewBag.CurrentLotName = vBagCurrentLot;
+            ViewBag.Reset = vBagReset;
+            ViewBag.ProductionDate = productionDate;
+            ViewBag.Lot = service.GetLotList();
+            ViewBag.CurrentBarcode = info.Barcode;
+            ViewBag.Msg = "";
+
+            if (productionDate == null)
+            {
+                ViewBag.ProductionDate = vBagProductionDate.Value;
+                productionDate = ViewBag.ProductionDate;
+            }
+
+            if (info.Barcode == null)
+            {
+                if (vBagBarcode == null)
+                {
+                    info = new ScannedBarcode();
+
+                    ModelState.Clear();
+                    ViewBag.Msg = "Scan a valid Barcode";
+                    return View("Index", info);
+                }
+                else
+                {
+                    info.Barcode = vBagBarcode;
+                    ViewBag.Barcode = vBagBarcode;
+                    ViewBag.CurrentBarcode = vBagBarcode;
+                }
+
+
+            }
+            else
+            {
+                ViewBag.Barcode = info.Barcode;
+            }
+
+            if (ViewBag.Reset == "1")
+            {
+                if (LotName2.Contains("Select"))
+                {
+
+                    ViewBag.Msg = "Please Select a Lot #";
+                    return View("Index", info);
+                }
+            }
+
+            ViewBag.Reset = "0";
+            if (LotName2 != null)
+            {
+                if (LotName2.Contains("LOT"))
+                {
+                    info.LotNumber = LotName2;
+                    ViewBag.CurrentLotName = LotName2;
+                }
+                else
+                {
+                    if (ViewBag.CurrentLotName == "")
+                    {
+                        ViewBag.Msg = "Please Select a Lot #";
+                        return View("Index", info);
+                    }
+                    else
+                    {
+                        info.LotNumber = ViewBag.CurrentLotName;
+                        LotName2 = ViewBag.CurrentLotName;
+                    }
+
+                }
+            }
+
+            if (info.Barcode.Length == 13)
+            {
+                if (info.LotNumber != null)
+                {
+                    if (info.LotNumber.Length > 0)
+                    {
+
+                            List<SerialInfo> Currentinfo = service.GetCurrentSerialInfo();
+
+                            List<SerialInfo2> Newinfo = service.GetNewSerialInfo(info.Barcode);
+
+                        if (ViewBag.Msg == "")
+                        {
+
+                            if (!service.AssignLotToPallet(info.Barcode, info.LotNumber, productionDate))
+                            {
+                                ViewBag.Msg = "Something Went Wrong, Contact Advatek System!";
+                            }
+                            else
+                            {
+                                ViewBag.MsgSuccess = info.LotNumber + " assigned successfully!";
+                            }
+                        }
+                        ViewBag.CurrentLot = "Current lot: " + info.LotNumber;
+                        info = new ScannedBarcode();
+
+                        ModelState.Clear();
+
+                        return View("Index", info);
+                    }
+                }
+
+
+            }
+            else
+            {
+                ViewBag.Msg = "This Barecode format is not accepted";
+            }
+
+            return View("Index", info);
+        }
+
 
         public ActionResult AssignPreviousLot(string returnSerial, string returnLot, DateTime? productionDate)
         {
             ViewBag.Reset = "0";
             ViewBag.ProductionDate = productionDate;
             ViewBag.Lot = service.GetLotList();
+            ViewBag.CurrentLotName = returnLot;
+            ViewBag.CurrentBarcode = returnSerial;
+            ViewBag.Barcode = returnSerial;
 
             if (returnSerial.Length > 0)
             {
