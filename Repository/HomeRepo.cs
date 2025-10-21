@@ -64,6 +64,22 @@ namespace Repository
 
         }
 
+        public string GetSupplierName(int supplierID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@SupplierID", SqlDbType.Int, 0, supplierID, ParameterDirection.Input),
+            };
+
+            DataTable dt = db.GetData("spGetSupplierName", parms);
+
+            if (dt.Rows.Count > 0)
+                return dt.Rows[0][0].ToString(); // First column of first row
+
+            return string.Empty;
+        }
+
+
         private static SerialInfo PopulateSerialObj(DataRow row)
         {
             return new SerialInfo

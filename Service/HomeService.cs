@@ -26,6 +26,11 @@ namespace Service
             return repo.GetCurrentSerialInfo();
         }
 
+        public string GetSupplierName(int suplierID)
+        { 
+            return repo.GetSupplierName(suplierID);
+        }
+
         public bool AssignLotToPallet(string serialNo, string lotNumber, DateTime? productionDate)
         {
             return repo.AssignLotToPallet(serialNo, lotNumber, productionDate);

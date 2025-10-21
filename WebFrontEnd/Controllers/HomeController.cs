@@ -112,16 +112,29 @@ namespace WebFrontEnd.Controllers
                             {
                                 if (Currentinfo[0].SuplierID != Newinfo[0].SuplierID)
                                 {
+
+                                    ViewBag.SupplierName = "Current Supplier: " + service.GetSupplierName(Currentinfo[0].SuplierID);
                                     ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
                                     ViewBag.PreviousLot = Currentinfo[0].LotNo;
                                     ViewBag.CurrentSerial = info.Barcode;
-                                    ViewBag.Msg = "This Pallet does not belong to the Suplier from the previous Pallet";
+                                    try
+                                    {
+                                        ViewBag.NewSupplierName = service.GetSupplierName(Newinfo[0].SuplierID);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        ViewBag.NewSupplierName = "";
+                                    }
+
+                                    
+                                    ViewBag.Msg = "This Pallet does not belong to the Suplier from the previous Pallet, New Supplier: " + service.GetSupplierName(Newinfo[0].SuplierID);
                                     ViewBag.MsgStatus = 1;
                                 }
                                 else
                                 {
                                     if (Currentinfo[0].ReceivingID != Newinfo[0].ReceivingID)
                                     {
+                                        ViewBag.SupplierName = "Current Supplier: " + service.GetSupplierName(Currentinfo[0].SuplierID);
                                         ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
                                         ViewBag.PreviousLot = Currentinfo[0].LotNo;
                                         ViewBag.CurrentSerial = info.Barcode;
@@ -132,11 +145,14 @@ namespace WebFrontEnd.Controllers
                                     {
                                         if (vBagReset == "0")
                                         {
+                                            ViewBag.SupplierName = "Current Supplier: " + service.GetSupplierName(Currentinfo[0].SuplierID);
                                             ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
                                             ViewBag.PreviousLot = Currentinfo[0].LotNo;
                                             ViewBag.CurrentSerial = info.Barcode;
-                                            ViewBag.Msg = "Assign to " + Currentinfo[0].LotNo + " or assign a new lot# ?";
-                                            ViewBag.MsgStatus = 2;
+                                            //ViewBag.Msg = "Assign to " + Currentinfo[0].LotNo + " or assign a new lot# ?";
+                                            //ViewBag.MsgStatus = 2;
+                                            ViewBag.Msg = ""; //"Assign to " + Currentinfo[0].LotNo + " or assign a new lot# ?";
+                                            ViewBag.MsgStatus = 0; //2;
                                         }
                                     }
                                 }
@@ -145,6 +161,7 @@ namespace WebFrontEnd.Controllers
                             {
                                 //ViewBag.CurrentLot = "Current lot: " + Currentinfo[0].LotNo;
                                 //ViewBag.PreviousLot = Currentinfo[0].LotNo;
+                                ViewBag.SupplierName = "Current Supplier: ";
                                 ViewBag.CurrentLot = "Current lot: ";
                                 ViewBag.PreviousLot = "";
                                 ViewBag.CurrentSerial = info.Barcode;
@@ -156,6 +173,7 @@ namespace WebFrontEnd.Controllers
                             if (vBagReset == "1")
                             {
                                 List<SerialInfo2> Newinfo = service.GetNewSerialInfo(info.Barcode);
+                                ViewBag.SupplierName = "Current Supplier: " + service.GetSupplierName(Newinfo[0].SuplierID);
                             }
                             if (!service.AssignLotToPallet(info.Barcode, info.LotNumber, productionDate))
                             {
@@ -167,6 +185,7 @@ namespace WebFrontEnd.Controllers
                             }
                         }
                         ViewBag.CurrentLot = "Current lot: " + info.LotNumber;
+
                         info = new ScannedBarcode();
 
                         ModelState.Clear();
@@ -186,7 +205,7 @@ namespace WebFrontEnd.Controllers
         }
 
         [HttpPost]
-        public ActionResult AssignNewLot(ScannedBarcode info, string LotName2, DateTime? productionDate, string vBagReset, string vBagCurrentLot, DateTime? vBagProductionDate, string vBagBarcode)
+        public ActionResult AssignNewLot(ScannedBarcode info, string LotName2, DateTime? productionDate, string vBagReset, string vBagCurrentLot, DateTime? vBagProductionDate, string vBagBarcode, string vBagNewSupplierName)
         //public ActionResult Index1(ScannedBarcode info)
         {
             ViewBag.CurrentLotName = vBagCurrentLot;
@@ -194,6 +213,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.ProductionDate = productionDate;
             ViewBag.Lot = service.GetLotList();
             ViewBag.CurrentBarcode = info.Barcode;
+            ViewBag.SupplierName = "Supplier : " + vBagNewSupplierName;
             ViewBag.Msg = "";
 
             if (productionDate == null)
@@ -303,7 +323,7 @@ namespace WebFrontEnd.Controllers
         }
 
 
-        public ActionResult AssignPreviousLot(string returnSerial, string returnLot, DateTime? productionDate)
+        public ActionResult AssignPreviousLot(string returnSerial, string returnLot, DateTime? productionDate, string returnSupplier)
         {
             ViewBag.Reset = "0";
             ViewBag.ProductionDate = productionDate;
@@ -311,6 +331,7 @@ namespace WebFrontEnd.Controllers
             ViewBag.CurrentLotName = returnLot;
             ViewBag.CurrentBarcode = returnSerial;
             ViewBag.Barcode = returnSerial;
+            ViewBag.SupplierName = returnSupplier;
 
             if (returnSerial.Length > 0)
             {
